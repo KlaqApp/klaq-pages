@@ -2,7 +2,7 @@ These terms apply to your use of **Klaq** (the iOS and Android app and the serve
 
 ## What Klaq is
 
-Klaq is a diary for what you watch and read: movies, series, episodes and books, with progress, ratings, lists, statistics and social features (profile, following people, activity feed, reviews and replies). The Application is free and under active development: features may change, be added or be removed, and some versions are distributed as a beta.
+Klaq is a diary for what you watch, read and play: movies, series, episodes, books and games, with progress, reading and gaming diaries, optional Steam playtime sync, ratings, lists, profile favorites, statistics and social features (profile, following people, activity feed, reviews and replies). The Application is free and under active development: features may change, be added or be removed, and some versions are distributed as a beta.
 
 ## Your account
 
@@ -15,13 +15,13 @@ Klaq is a diary for what you watch and read: movies, series, episodes and books,
 
 We grant you a personal, limited, non-exclusive, non-transferable and revocable license to install and use the Application on your devices, for personal, non-commercial use. You may not copy, resell or modify the Application, reverse engineer it (except where the law allows), or use bots or scripts to access the service or collect other people's data.
 
-## Catalog data
+## Catalog data and third-party integrations
 
-Movie and series information and images come from TMDB. Book information comes from Google Books, Open Library and BrasilAPI. This product uses the TMDB API but is not endorsed or certified by TMDB. We don't guarantee that this information is complete or correct, and the trademarks, posters and covers belong to their owners.
+Movie and series information and images come from TMDB. Book information comes from Google Books, Open Library and BrasilAPI. Game information and cover art come from IGDB. When you choose to connect your Steam account, public library and playtime data are read through the Steam Web API. This product uses the TMDB API, IGDB data and Steam Web APIs, and is not endorsed, certified or affiliated with TMDB, IGDB/Twitch or Valve/Steam. We don't guarantee that catalog information is complete or correct, and all trademarks, posters and covers belong to their owners.
 
 ## Your content
 
-Your logs, ratings, lists, bookshelf, reviews and replies remain yours. So the Application can work, you grant us a free, non-exclusive, worldwide license to store, copy, display and adapt that content within the Application (for example, showing your review on a movie's page or on your profile) while it is published. The license ends when you delete the content or your account, except for backup copies kept for the period described in the Privacy Policy. We don't sell or sublicense your content to third parties.
+Your logs, ratings, lists, bookshelf, game collection, favorites, reviews and replies remain yours. So the Application can work, you grant us a free, non-exclusive, worldwide license to store, copy, display and adapt that content within the Application (for example, showing your review on a title's page or on your profile) while it is published. The license ends when you delete the content or your account, except for backup copies kept for the period described in the Privacy Policy. We don't sell or sublicense your content to third parties.
 
 What other people can see depends on your account's privacy setting. Reviews and replies are always public to anyone signed in.
 
@@ -45,7 +45,7 @@ To keep the community healthy, the Application has these safeguards:
 - **Posting limit:** up to 5 posts per minute and 100 per day.
 - **Reports:** anyone can report a review or reply (spam, harassment, unmarked spoiler or another reason). When 3 different people report the same content, it is hidden until a moderator reviews it.
 - **Human review:** moderators review reports and decide whether to keep or remove the content.
-- **Blocking:** you can block anyone. A block hides each person's content from the other, both ways.
+- **Blocking:** you can block or unblock anyone at any time in Settings or on their profile. A block hides each person's profile and content from the other, both ways.
 - **Bans:** people who break the rules seriously or repeatedly may be banned. A banned account can no longer post, and its reviews and replies stop showing to others.
 
 If you think a moderation decision was a mistake, email klaq@gabrielhenrique.dev explaining the case. We reply within a reasonable time, with the reason for the final decision.

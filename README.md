@@ -1,6 +1,6 @@
 # klaq-pages
 
-Landing page, privacy policy, terms and account deletion page for [Klaq](https://klaq.app) — Next.js static export served by GitHub Pages.
+Landing page, support/FAQ, privacy policy, terms and account deletion page for [Klaq](https://klaq.app) — Next.js static export served by GitHub Pages.
 
 ```sh
 npm install
@@ -10,8 +10,8 @@ npm run build   # static site in out/
 
 - **Links** (App Store, Google Play, beta sign-up, donation, social, contact): `src/config/site.ts`. An empty store URL shows the badge as "Coming soon"; an empty beta or donation URL makes the button open an email; an empty social URL hides the icon.
 - **Copy**: `src/i18n/dictionaries/{en,pt-br}.ts`. `pt-br` is typed against `en`, so a missing key fails the build.
-- **Legal texts**: `src/content/legal/{en,pt-br}/*.md` (privacy, terms, delete-account), rendered at build time. The effective date lives only in `legal.effective` in the dictionaries.
-- **URLs**: English is unprefixed (`/privacy/`, `/terms-and-conditions/`, `/delete-account/` — registered on the stores), Portuguese lives under `/pt-br/`. `/delete-account/` is a real page (Google Play requires it to explain what is deleted and kept), with the button to the request form.
+- **Legal & support texts**: `src/content/legal/{en,pt-br}/*.md` (support, privacy, terms, delete-account), rendered at build time. The effective date lives only in `legal.effective` in the dictionaries.
+- **URLs**: English is unprefixed (`/support/`, `/privacy/`, `/terms-and-conditions/`, `/delete-account/` — registered on the stores), Portuguese lives under `/pt-br/`. `/support/` serves as the App Store Support URL, and `/delete-account/` is a real page (Google Play requires it to explain what is deleted and kept), with the button to the request form.
 - **Deploy**: `.github/workflows/deploy.yml` builds and publishes on every push to `main` (Pages source must be set to *GitHub Actions*).
 
 ## Design system

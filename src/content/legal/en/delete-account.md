@@ -11,12 +11,13 @@ Uninstalling the app does **not** delete your account: your data stays on the se
 ## What is deleted
 
 - Your account and sign-in (email and password).
-- Your profile: name, @username, bio, avatar color and privacy setting.
+- Your profile: name, @username, bio, avatar color, pinned favorites and privacy setting.
 - Your history of movies, series and episodes, with dates, ratings and rewatches.
-- Your lists ("Want to watch") and your bookshelf, with progress, dates and ratings.
+- Your lists ("Want to watch"), your bookshelf and your game collection, with progress, platforms, dates and ratings.
+- Any linked Steam account and synced Steam playtimes.
 - Who you follow, who follows you, follow requests and blocks.
 - Your reviews and replies. Replies other people left on your reviews are deleted with them.
-- The reports you made and the record of your posts.
+- The reports you made, your activity days and the record of your posts.
 - The notification tokens of your devices.
 
 ## What may be kept for a while

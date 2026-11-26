@@ -11,12 +11,13 @@ Desinstalar o app **não** exclui a conta: seus dados continuam no servidor até
 ## O que é apagado
 
 - Sua conta e seu login (e-mail e senha).
-- Seu perfil: nome, @username, bio, cor do avatar e a configuração de privacidade.
+- Seu perfil: nome, @username, bio, cor do avatar, favoritos fixados e a configuração de privacidade.
 - Seu histórico de filmes, séries e episódios, com datas, notas e reassistidas.
-- Suas listas ("Quero assistir") e sua estante de livros, com progresso, datas e notas.
+- Suas listas ("Quero assistir"), sua estante de livros e sua coleção de jogos, com progresso, plataformas, datas e notas.
+- Qualquer vínculo com a Steam e as horas jogadas sincronizadas.
 - Quem você segue, quem segue você, pedidos para seguir e bloqueios.
 - Suas reviews e respostas. As respostas que outras pessoas deram às suas reviews são apagadas junto.
-- As denúncias que você fez e o registro das suas publicações.
+- As denúncias que você fez, os dias de atividade e o registro das suas publicações.
 - Os tokens de notificação dos seus aparelhos.
 
 ## O que pode ficar por um tempo

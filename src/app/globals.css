@@ -322,7 +322,7 @@ a.store:active { transform: scale(var(--pressed-scale)); }
 }
 @media (min-width: 1040px) {
   .bento { grid-template-columns: repeat(3, 1fr); gap: var(--s16); }
-  /* Features: progress + ratings / watchlist + stats / history + books + offline / theme.
+  /* Features: progress + ratings / watchlist + stats / games + books / history + favorites + offline / theme.
      Community: reviews + feed / privacy + notifications + safety. */
   .tile.tile--full {
     grid-column: 1 / -1;
@@ -397,6 +397,7 @@ a.store:active { transform: scale(var(--pressed-scale)); }
 .art-1 { background: linear-gradient(160deg, var(--avatar-4-from), var(--avatar-4-to)); }
 .art-2 { background: linear-gradient(160deg, var(--avatar-2-from), var(--avatar-2-to)); }
 .art-3 { background: linear-gradient(160deg, var(--avatar-3-from), var(--avatar-3-to)); }
+.art-4 { background: linear-gradient(160deg, var(--avatar-1-from), var(--avatar-1-to)); }
 .stack .k-badge { position: absolute; top: 8px; right: 8px; }
 
 /* Stats: metric + MonthBars (height 84, gap 8, radius 6; current in accent, others fill-2). */
@@ -433,7 +434,7 @@ a.store:active { transform: scale(var(--pressed-scale)); }
 
 .tile .k-notice { max-width: 360px; }
 
-/* Books: a cover beside StatusPill + page progress, and the three shelves as chips. */
+/* Books & Games: a cover beside StatusPill + progress, and status shelves as chips. */
 .book { display: flex; align-items: center; gap: var(--s16); }
 .book .k-poster { width: 56px; flex: none; }
 .book__info { display: grid; gap: var(--s8); flex: 1; min-width: 0; max-width: 240px; }
@@ -442,6 +443,12 @@ a.store:active { transform: scale(var(--pressed-scale)); }
 .book__shelves { display: flex; flex-wrap: wrap; gap: var(--s8); margin-top: var(--s16); }
 .book__shelves .k-chip { height: 30px; padding-inline: 12px; font: var(--t-footnote); cursor: default; }
 .book__shelves .k-chip[data-active] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+/* Favorites: four pinned covers across media kinds. */
+.fav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s8); max-width: 280px; }
+.fav-grid__item { display: grid; justify-items: center; gap: var(--s4); font: var(--t-caption); color: var(--label-2); }
+.fav-grid__item .k-poster { width: 100%; }
+.fav-grid__item .k-badge { position: absolute; top: 6px; right: 6px; padding: var(--s4); }
 
 /* ---------- Community ---------- */
 
