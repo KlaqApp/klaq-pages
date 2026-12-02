@@ -69,6 +69,7 @@ Alguns fornecedores (como Supabase, Google, Cloudflare, Twitch/IGDB e Valve/Stea
 
 - **Conta e conteúdo:** enquanto a conta existir. Ao excluir a conta, os dados são apagados (veja [Excluir conta](/pt-br/delete-account/)).
 - **Itens que você apaga** (um registro do histórico, item de lista, livro ou jogo): são removidos do servidor em até 7 dias. Esse intervalo existe para que a exclusão chegue a todos os seus aparelhos. Ao desvincular a Steam, o vínculo e as horas sincronizadas são removidos imediatamente.
+- **Importação de histórico e amostras para análise:** arquivos de formatos reconhecidos (como TV Time, Letterboxd, Goodreads e Trakt) são processados apenas para adicionar obras ao seu histórico e não ficam guardados. Quando um formato ainda não é reconhecido, nada além da estrutura sai do aparelho; se você autorizar expressamente o envio do arquivo para análise, ele é armazenado cifrado fora do banco de dados principal, com acesso restrito à administração e registro de acesso, e apagado automaticamente em até 60 dias, ao retirar o consentimento ou ao excluir sua conta.
 - **Backups cifrados:** até cerca de 6 meses, descartados automaticamente depois disso.
 - **Registros de falhas e métricas:** mantidos no Google Firebase pelos prazos padrão da plataforma (em geral 90 dias para relatórios de falha e até 14 meses para eventos agregados de uso).
 - **Registros técnicos e de moderação:** pelo tempo necessário para a segurança do serviço, ou pelo prazo que a lei exigir.

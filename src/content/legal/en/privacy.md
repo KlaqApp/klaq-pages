@@ -69,6 +69,7 @@ Some providers (such as Supabase, Google, Cloudflare, Twitch/IGDB and Valve/Stea
 
 - **Account and content:** as long as the account exists. When you delete your account, the data is deleted (see [Delete account](/delete-account/)).
 - **Items you delete** (a history entry, list item, book or game): removed from the server within 7 days. That window lets the deletion reach all your devices. Unlinking Steam deletes the Steam connection and synced playtimes immediately.
+- **History imports and optional format samples:** files from supported formats (such as TV Time, Letterboxd, Goodreads and Trakt) are processed solely to add items to your library and are not retained. When a format is not yet recognized, nothing beyond its structure leaves your device; if you explicitly consent to send the file for format analysis, it is stored encrypted outside the main database, restricted to administrators with access logging, and automatically deleted within 60 days, upon consent withdrawal, or when you delete your account.
 - **Encrypted backups:** up to about 6 months, then discarded automatically.
 - **Crash and analytics records:** retained in Google Firebase according to its standard retention windows (typically 90 days for crash reports and up to 14 months for aggregated analytics events).
 - **Server and moderation logs:** as long as needed to keep the service secure, or as long as the law requires.

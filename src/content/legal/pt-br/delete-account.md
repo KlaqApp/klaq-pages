@@ -1,12 +1,20 @@
 Esta página explica como excluir sua conta do **Klaq**, app de Gabriel Henrique Silva, e o que acontece com os seus dados.
 
-## Como pedir
+## Como excluir
+
+### Pelo aplicativo (imediato)
+
+1. Abra o Klaq e vá em **Configurações**.
+2. Na seção **Conta**, toque em **Excluir conta** e confirme.
+3. Sua conta, seu login e todos os dados no servidor são apagados imediatamente, e os dados locais neste aparelho são removidos.
+
+### Pela web (se já desinstalou o app)
 
 1. Abra o formulário de exclusão (botão acima) ou mande um e-mail para klaq@gabrielhenrique.dev com o assunto "Excluir minha conta do Klaq".
 2. Informe o e-mail que você usa para entrar no Klaq. Se o pedido vier de outro endereço, podemos pedir uma confirmação de que a conta é sua.
 3. Você recebe uma resposta por e-mail quando a exclusão estiver concluída, em até 30 dias.
 
-Desinstalar o app **não** exclui a conta: seus dados continuam no servidor até você pedir a exclusão.
+Desinstalar o app **não** exclui a conta: seus dados continuam no servidor até você excluir pelo app ou pedir a exclusão.
 
 ## O que é apagado
 
