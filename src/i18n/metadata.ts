@@ -5,7 +5,7 @@ import { localePath, locales, ogLocale, otherLocale, type Locale, type Route } f
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2f4" },
   ],
 };
 

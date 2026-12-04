@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Klaq | Your personal watch diary",
+    title: "Klaq | Your personal entertainment diary",
     description:
-      "Track the movies, series and books you love: progress, ratings, reviews, lists and history, with your friends along for the ride. Coming soon to iOS and Android.",
+      "Track the movies, series, books and games you love: progress, Steam hours, ratings, reviews, lists and history, with your friends along for the ride. Coming soon to iOS and Android.",
   },
   nav: {
     features: "Features",
@@ -19,11 +19,11 @@ export const en = {
     short: "PT",
   },
   hero: {
-    eyebrow: "Your personal watch diary",
-    titleLead: "Everything you watch and read.",
+    eyebrow: "Movies · Series · Books · Games",
+    titleLead: "Everything you watch, read and play.",
     titleAccent: "Beautifully kept.",
     subtitle:
-      "Klaq keeps track of every movie, series and book, from your progress and ratings to your full history, and lets you share it with friends in an app that feels as good as the stories you love.",
+      "Klaq keeps track of every movie, series, book and game, from your progress, Steam hours and ratings to your full history, and lets you share it with friends in an app that feels as good as the stories you love.",
   },
   stores: {
     appStoreTop: "Download on the",
@@ -40,40 +40,48 @@ export const en = {
   },
   features: {
     eyebrow: "Features",
-    title: "Made for people who love what they watch.",
-    subtitle: "Everything you need to remember your screen (and page) life, and nothing you don't.",
+    title: "Made for people who love great stories.",
+    subtitle: "Everything you need to remember your life across screens, pages and controllers, and nothing you don't.",
     items: {
       progress: {
         title: "Never lose your place",
-        text: "Series tracked episode by episode. Klaq knows what's next, and when it airs.",
+        text: "Series tracked episode by episode, plus countdowns when a title on your list is about to drop.",
       },
       ratings: {
-        title: "Rate what you watch",
-        text: "Half-star ratings and, if you feel like it, a review. Share your rating as an image.",
+        title: "Rate & review",
+        text: "Half-star ratings and, if you feel like it, a public review. Share your rating card as an image.",
       },
       watchlist: {
         title: "Want to watch",
-        text: "Save anything that catches your eye. Your list is always a tap away.",
-      },
-      history: {
-        title: "Your history, intact",
-        text: "Every movie, episode and rewatch, all in a timeline of everything you've seen.",
+        text: "Save anything that catches your eye. Upcoming releases get highlighted right when they launch.",
       },
       stats: {
         title: "Your numbers",
-        text: "Hours watched, favorite genres, how you rate compared to everyone else and how your year on screen is going.",
+        text: "Hours watched, Steam playtime, completed games, favorite genres and how your ratings compare to everyone else.",
+      },
+      games: {
+        title: "Games & Steam",
+        text: "Your collection across five statuses, powered by IGDB. Connect Steam to import your library and keep playtime updated automatically.",
       },
       books: {
-        title: "Books too",
-        text: "Your bookshelf lives in Klaq: want to read, reading and read, with page progress, ratings and reviews.",
+        title: "Books & reading diary",
+        text: "Want to read, reading and read, with page progress, a day-by-day reading diary, ratings and reviews.",
+      },
+      history: {
+        title: "Your history, intact",
+        text: "Every movie, episode, rewatch, book and game, organized in timelines of everything you've experienced.",
+      },
+      favorites: {
+        title: "Profile showcase",
+        text: "Pin your favorite movies, series, books and games at the top of your profile, alongside what you're into right now.",
       },
       offline: {
         title: "Works offline",
-        text: "Your library lives on your device and syncs when you're back online.",
+        text: "Your library lives on your device and syncs incrementally when you're back online.",
       },
       theme: {
         title: "Make it yours",
-        text: "Automatic, light or dark theme, the accent color that suits you (or any color you like) and three app icons to choose from. Try it:",
+        text: "Automatic, light or dark theme, dedicated palettes for books and games, any accent color you like and three app icons. Try it:",
       },
     },
     of: "of",
@@ -86,6 +94,10 @@ export const en = {
     bookStatus: "Reading",
     bookPages: "page 184 of 320",
     bookShelves: ["Want to read", "Reading", "Read"],
+    gameStatus: "Playing",
+    gameHours: "42h on Steam · PC",
+    gameShelves: ["Want to play", "Playing", "Paused", "Completed", "Dropped"],
+    favoriteKinds: ["Movie", "Series", "Book", "Game"],
     accents: {
       cyan: "Cyan",
       coral: "Coral",
@@ -97,19 +109,19 @@ export const en = {
     eyebrow: "Community",
     title: "Better with friends.",
     subtitle:
-      "Follow people, see what they're watching and reading, and talk about it. You decide who sees your profile.",
+      "Follow people, see what they're watching, reading and playing, and talk about it. You decide who sees your profile.",
     items: {
       reviews: {
         title: "Reviews and replies",
-        text: "Write what you thought about a movie, series, episode or book. Read other people's takes and reply to them.",
+        text: "Write what you thought about a movie, series, episode, book or game. Read other people's takes and reply to them.",
       },
       feed: {
         title: "Your friends' activity",
-        text: "See what the people you follow watched and rated, in a feed that keeps the two apart.",
+        text: "See what the people you follow watched, read, played and rated, in a showcase built around their taste.",
       },
       privacy: {
         title: "Private profile, if you want",
-        text: "With a private account, only the people you approve see your history, lists and shelf.",
+        text: "With a private account, only the people you approve see your history, lists, bookshelf, games and favorites.",
       },
       notifications: {
         title: "Notifications that matter",
@@ -117,7 +129,7 @@ export const en = {
       },
       safety: {
         title: "A respectful space",
-        text: "Report reviews and replies, block anyone and keep spoilers marked. Community rules apply to everyone.",
+        text: "Report reviews and replies, block or unblock anyone at any time and keep spoilers marked. Community rules apply to everyone.",
       },
     },
     review: {
@@ -132,7 +144,7 @@ export const en = {
     },
     feed: [
       { initial: "A", name: "Ana", verb: "watched", what: "The Pitt · S02E05" },
-      { initial: "R", name: "Rafa", verb: "rated", what: "Dune: Part Two", score: "5" },
+      { initial: "R", name: "Rafa", verb: "completed", what: "Portal 2", score: "5" },
       { initial: "J", name: "Júlia", verb: "started reading", what: "The Midnight Library" },
     ],
     request: {
@@ -143,9 +155,9 @@ export const en = {
       decline: "Decline",
     },
     notices: ["Ana started following you", "Rafa replied to your review"],
-    safetyActions: ["Report review", "Block @user", "Community rules"],
+    safetyActions: ["Report review", "Block or unblock @user", "Community rules"],
   },
-  marquee: ["Movies", "Series", "Soap operas", "Shows", "Anime", "Documentaries", "Books"],
+  marquee: ["Movies", "Series", "Games", "Books", "Anime", "Documentaries", "Shows", "Soap operas"],
   tour: {
     eyebrow: "Take a look",
     title: "This is Klaq. For real.",
@@ -178,7 +190,7 @@ export const en = {
       },
       {
         title: "Profile",
-        text: "Your stats, your followers and the people you follow.",
+        text: "Your showcase, favorites, followers and the people you follow.",
         image: "/screens/profile.jpg",
       },
     ],
@@ -190,12 +202,12 @@ export const en = {
     badge: "Coming soon",
     items: [
       {
-        title: "Games",
-        text: "Log what you play with the same care as your movies and books.",
+        title: "Import from other apps",
+        text: "Bring your history from TV Time, Letterboxd, Goodreads and Trakt in a couple of taps.",
       },
       {
-        title: "Reading diary",
-        text: "Every page you log becomes a day in your diary, like the timeline for movies and series.",
+        title: "More game stores",
+        text: "PlayStation, Xbox, Epic and GOG alongside Steam for your library and playtime.",
       },
       {
         title: "Custom lists",
@@ -203,17 +215,17 @@ export const en = {
       },
       {
         title: "Shared lists",
-        text: "Plan what to watch together with friends and family.",
+        text: "Plan what to watch, read or play together with friends and family.",
       },
       {
-        title: "Episode reminders",
-        text: "A heads-up when a new episode of a series you watch comes out.",
+        title: "Release reminders",
+        text: "A heads-up when a new episode airs or a title on your list launches.",
       },
     ],
   },
   download: {
     eyebrow: "Download",
-    title: "Your next episode is waiting.",
+    title: "Your next story is waiting.",
     subtitle: "Coming soon to the App Store and Google Play.",
   },
   beta: {
@@ -239,22 +251,27 @@ export const en = {
     ],
   },
   footer: {
-    tagline: "Your personal watch diary.",
+    tagline: "Everything you watch, read and play.",
     legal: "Legal",
+    support: "Help & FAQ",
     privacy: "Privacy Policy",
     terms: "Terms & Conditions",
     deleteAccount: "Delete account",
     contact: "Contact",
     project: "Project",
-    tmdb: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+    tmdb: "This product uses the TMDB API and IGDB data, and is not endorsed or certified by TMDB or IGDB.",
     rights: "All rights reserved.",
   },
   legal: {
-    effective: "Effective November 5, 2026",
+    effective: "Effective November 26, 2026",
     contents: "On this page",
     backHome: "Back to home",
     backToTop: "Back to top",
     translationNotice: "",
+    support: {
+      title: "Help & Support",
+      description: "Answers to common questions about Klaq, offline sync, Steam connection, privacy and your account.",
+    },
     privacy: {
       title: "Privacy Policy",
       description: "What Klaq collects, why, who it is shared with and how to exercise your rights.",

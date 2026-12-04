@@ -2,7 +2,7 @@ Estes termos valem para o uso do **Klaq** (o aplicativo para iOS e Android e o s
 
 ## O que é o Klaq
 
-O Klaq é um diário para registrar o que você assiste e lê: filmes, séries, episódios e livros, com progresso, notas, listas, estatísticas e recursos sociais (perfil, seguir pessoas, feed de atividade, reviews e respostas). O Aplicativo é gratuito e está em desenvolvimento ativo: recursos podem mudar, ser adicionados ou retirados, e algumas versões são distribuídas como beta.
+O Klaq é um diário para registrar o que você assiste, lê e joga: filmes, séries, episódios, livros e jogos, com progresso, diários de leitura e de jogos, sincronização opcional de horas da Steam, notas, listas, favoritos no perfil, estatísticas e recursos sociais (perfil, seguir pessoas, feed de atividade, reviews e respostas). O Aplicativo é gratuito e está em desenvolvimento ativo: recursos podem mudar, ser adicionados ou retirados, e algumas versões são distribuídas como beta.
 
 ## Sua conta
 
@@ -15,13 +15,13 @@ O Klaq é um diário para registrar o que você assiste e lê: filmes, séries, 
 
 Nós damos a você uma licença pessoal, limitada, não exclusiva, intransferível e revogável para instalar e usar o Aplicativo nos seus aparelhos, para uso pessoal e não comercial. Você não pode copiar, revender ou modificar o Aplicativo, fazer engenharia reversa (salvo quando a lei permitir), nem usar robôs ou scripts para acessar o serviço ou coletar dados de outras pessoas.
 
-## Dados do catálogo
+## Dados do catálogo e integrações
 
-Informações e imagens de filmes e séries vêm do TMDB. As de livros vêm do Google Books, do Open Library e da BrasilAPI. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Não garantimos que essas informações estejam completas ou corretas, e as marcas, pôsteres e capas pertencem aos seus titulares.
+Informações e imagens de filmes e séries vêm do TMDB. As de livros vêm do Google Books, do Open Library e da BrasilAPI. As de jogos e capas vêm do IGDB. Quando você opta por conectar sua conta da Steam, sua biblioteca pública e o tempo de jogo são consultados pela Steam Web API. Este produto usa a API do TMDB, dados do IGDB e APIs da Steam, mas não é endossado, certificado nem afiliado ao TMDB, ao IGDB/Twitch ou à Valve/Steam. Não garantimos que essas informações estejam completas ou corretas, e as marcas, pôsteres e capas pertencem aos seus titulares.
 
 ## Seu conteúdo
 
-Seus registros, notas, listas, estante, reviews e respostas continuam sendo seus. Para que o Aplicativo funcione, você nos dá uma licença gratuita, não exclusiva e mundial para guardar, copiar, exibir e adaptar esse conteúdo dentro do Aplicativo (por exemplo, mostrar sua review na página de um filme ou no seu perfil) enquanto ele estiver publicado. A licença acaba quando você apaga o conteúdo ou a conta, salvo cópias de backup pelo prazo descrito na Política de Privacidade. Não vendemos nem sublicenciamos seu conteúdo a terceiros.
+Seus registros, notas, listas, estante, coleção de jogos, favoritos, reviews e respostas continuam sendo seus. Para que o Aplicativo funcione, você nos dá uma licença gratuita, não exclusiva e mundial para guardar, copiar, exibir e adaptar esse conteúdo dentro do Aplicativo (por exemplo, mostrar sua review na página de uma obra ou no seu perfil) enquanto ele estiver publicado. A licença acaba quando você apaga o conteúdo ou a conta, salvo cópias de backup pelo prazo descrito na Política de Privacidade. Não vendemos nem sublicenciamos seu conteúdo a terceiros.
 
 O que fica visível para outras pessoas depende da privacidade da sua conta. As reviews e respostas são sempre públicas para quem está logado.
 
@@ -45,7 +45,7 @@ Para manter a comunidade saudável, o Aplicativo tem estas proteções:
 - **Limite de publicações:** até 5 por minuto e 100 por dia.
 - **Denúncias:** qualquer pessoa pode denunciar uma review ou resposta (spam, assédio, spoiler sem aviso ou outro motivo). Quando 3 pessoas diferentes denunciam o mesmo conteúdo, ele é escondido até a análise de um moderador.
 - **Análise humana:** moderadores revisam as denúncias e decidem manter ou remover o conteúdo.
-- **Bloqueio:** você pode bloquear qualquer pessoa. O bloqueio esconde o conteúdo de uma para a outra, nos dois sentidos.
+- **Bloqueio:** você pode bloquear ou desbloquear qualquer pessoa a qualquer momento nas Configurações ou no perfil dela. O bloqueio esconde perfis e conteúdos de uma para a outra, nos dois sentidos.
 - **Banimento:** quem descumprir as regras de forma grave ou repetida pode ser banido. A conta banida não publica mais, e as reviews e respostas dela deixam de aparecer para os outros.
 
 Se você acha que uma decisão de moderação foi um erro, escreva para klaq@gabrielhenrique.dev explicando o caso. Respondemos em prazo razoável, com o motivo da decisão final.

@@ -40,6 +40,7 @@ export function SiteFooter({ locale, route }: { locale: Locale; route: Route }) 
           <div className="footer__col">
             <h4 className="k-eyebrow">{t.footer.legal}</h4>
             <ul>
+              <li><a href={localePath(locale, "/support/")}>{t.footer.support}</a></li>
               <li><a href={localePath(locale, "/privacy/")}>{t.footer.privacy}</a></li>
               <li><a href={localePath(locale, "/terms-and-conditions/")}>{t.footer.terms}</a></li>
               <li><a href={localePath(locale, "/delete-account/")}>{t.footer.deleteAccount}</a></li>
