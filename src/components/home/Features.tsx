@@ -7,6 +7,8 @@ import {
   ChartIcon,
   CheckIcon,
   ClockIcon,
+  GameIcon,
+  HeartIcon,
   PaletteIcon,
   PlayIcon,
   ShareIcon,
@@ -103,18 +105,30 @@ function Stars({ share, score }: { share: string; score: string }) {
   );
 }
 
-/** A book being read: cover + StatusPill + page progress, and the three shelves as chips. */
-function Book({ status, pages, shelves }: { status: string; pages: string; shelves: string[] }) {
+/** Cover + StatusPill + progress + five/three status shelves as chips (shared by Books and Games). */
+function ShelfPreview({
+  artClass,
+  progress,
+  status,
+  meta,
+  shelves,
+}: {
+  artClass: string;
+  progress: number;
+  status: string;
+  meta: string;
+  shelves: string[];
+}) {
   return (
     <div aria-hidden>
       <div className="book">
-        <div className="k-poster k-poster--thumb art-2" />
+        <div className={`k-poster k-poster--thumb ${artClass}`} />
         <div className="book__info">
           <span className="k-status">{status}</span>
-          <div className="k-progress" style={v({ "--value": 184 / 320 })}>
+          <div className="k-progress" style={v({ "--value": progress })}>
             <span className="k-progress__fill" />
           </div>
-          <span className="book__pages">{pages}</span>
+          <span className="book__pages">{meta}</span>
         </div>
       </div>
       <div className="book__shelves">
@@ -124,6 +138,27 @@ function Book({ status, pages, shelves }: { status: string; pages: string; shelv
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+const favArts = ["art-1", "art-3", "art-2", "art-4"];
+
+function Favorites({ kinds }: { kinds: string[] }) {
+  return (
+    <div className="fav-grid" aria-hidden>
+      {kinds.map((kind, i) => (
+        <div className="fav-grid__item" key={kind}>
+          <div className={`k-poster k-poster--thumb ${favArts[i % favArts.length]}`}>
+            {i === 0 && (
+              <span className="k-badge">
+                <HeartIcon />
+              </span>
+            )}
+          </div>
+          <span>{kind}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -177,7 +212,15 @@ export function Features({ t, season, score }: { t: Dictionary["features"]; seas
               </div>
             </div>
           </Tile>
-          <Tile order={1} icon={<ClockIcon />} title={f.history.title} text={f.history.text}>
+
+          <Tile wide order={1} icon={<GameIcon />} title={f.games.title} text={f.games.text}>
+            <ShelfPreview artClass="art-3" progress={0.68} status={t.gameStatus} meta={t.gameHours} shelves={t.gameShelves} />
+          </Tile>
+          <Tile order={2} icon={<BookIcon />} title={f.books.title} text={f.books.text}>
+            <ShelfPreview artClass="art-2" progress={184 / 320} status={t.bookStatus} meta={t.bookPages} shelves={t.bookShelves} />
+          </Tile>
+
+          <Tile order={0} icon={<ClockIcon />} title={f.history.title} text={f.history.text}>
             <ul className="history" aria-hidden>
               {t.historyItems.map((item, i) => (
                 <li key={item}>
@@ -187,17 +230,17 @@ export function Features({ t, season, score }: { t: Dictionary["features"]; seas
               ))}
             </ul>
           </Tile>
-          <Tile order={2} icon={<BookIcon />} title={f.books.title} text={f.books.text}>
-            <Book status={t.bookStatus} pages={t.bookPages} shelves={t.bookShelves} />
+          <Tile order={1} icon={<HeartIcon />} title={f.favorites.title} text={f.favorites.text}>
+            <Favorites kinds={t.favoriteKinds} />
           </Tile>
-
-          <Tile order={0} icon={<SyncIcon />} title={f.offline.title} text={f.offline.text}>
+          <Tile order={2} icon={<SyncIcon />} title={f.offline.title} text={f.offline.text}>
             <p className="k-notice k-notice--success" aria-hidden>
               <CheckIcon />
               {t.synced}
             </p>
           </Tile>
-          <Tile full order={1} icon={<PaletteIcon />} title={f.theme.title} text={f.theme.text}>
+
+          <Tile wide full order={0} icon={<PaletteIcon />} title={f.theme.title} text={f.theme.text}>
             <AccentPicker labels={t.accents} />
           </Tile>
         </div>

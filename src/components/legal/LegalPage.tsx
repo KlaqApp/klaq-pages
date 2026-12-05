@@ -9,7 +9,7 @@ import { SiteHeader } from "../SiteHeader";
 import { TocSpy } from "../client/TocSpy";
 import { ArrowLeftIcon, CalendarIcon, ChevronDownIcon, InfoIcon } from "../icons";
 
-export type LegalDoc = "privacy" | "terms-and-conditions" | "delete-account";
+export type LegalDoc = "privacy" | "terms-and-conditions" | "delete-account" | "support";
 
 function slugify(text: string) {
   return text
@@ -59,7 +59,13 @@ function TocList({ toc }: { toc: { id: string; text: string }[] }) {
 
 export function LegalPage({ locale, doc, children }: { locale: Locale; doc: LegalDoc; children?: ReactNode }) {
   const t = getDictionary(locale);
-  const copy = { privacy: t.legal.privacy, "terms-and-conditions": t.legal.terms, "delete-account": t.legal.deleteAccount }[doc];
+  const copy = {
+    support: t.legal.support,
+    privacy: t.legal.privacy,
+    "terms-and-conditions": t.legal.terms,
+    "delete-account": t.legal.deleteAccount,
+  }[doc];
+  const isSupport = doc === "support";
   const route: Route = `/${doc}/`;
   const { html, toc } = renderDoc(locale, doc);
 
@@ -68,14 +74,16 @@ export function LegalPage({ locale, doc, children }: { locale: Locale; doc: Lega
       <SiteHeader locale={locale} route={route} />
       <main id="main">
         <section className="legal-hero container">
-          <span className="k-eyebrow k-eyebrow--accent" data-reveal>{t.footer.legal}</span>
+          <span className="k-eyebrow k-eyebrow--accent" data-reveal>{isSupport ? t.footer.support : t.footer.legal}</span>
           <h1 data-reveal style={{ "--d": 1 } as CSSProperties}>{copy.title}</h1>
           <p data-reveal style={{ "--d": 2 } as CSSProperties}>{copy.description}</p>
           <div className="legal-meta" data-reveal style={{ "--d": 3 } as CSSProperties}>
-            <span className="k-chip">
-              <CalendarIcon />
-              {t.legal.effective}
-            </span>
+            {!isSupport && (
+              <span className="k-chip">
+                <CalendarIcon />
+                {t.legal.effective}
+              </span>
+            )}
             <a className="k-chip" href={localePath(locale)}>
               <ArrowLeftIcon />
               {t.legal.backHome}
