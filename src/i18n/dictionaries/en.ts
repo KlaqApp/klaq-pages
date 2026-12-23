@@ -24,6 +24,8 @@ export const en = {
       title: "Everything you watched, read and played",
       text: "Klaq is a diary for movies, shows, books and games. It puts the pile in order.",
       shake: "Shake the pile",
+      // Shown once the phone's motion sensor is moving the pile.
+      motion: "Shake your phone",
     },
     scenes: [
       {
