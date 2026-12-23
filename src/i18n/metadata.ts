@@ -32,7 +32,7 @@ export function buildMetadata(
       url: localePath(locale, route),
       locale: ogLocale[locale],
       alternateLocale: ogLocale[otherLocale(locale)],
-      images: [{ url: "/og.png", width: 1024, height: 500, alt: site.name }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
