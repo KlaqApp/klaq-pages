@@ -28,16 +28,6 @@ export function SiteFooter({ locale, route }: { locale: Locale; route: Route }) 
             <p>{t.footer.tagline}</p>
           </div>
           <div className="footer__col">
-            <h4 className="k-eyebrow">{t.footer.project}</h4>
-            <ul>
-              <li><a href={`${home}#features`}>{t.nav.features}</a></li>
-              <li><a href={`${home}#community`}>{t.nav.community}</a></li>
-              <li><a href={`${home}#roadmap`}>{t.nav.roadmap}</a></li>
-              <li><a href={`${home}#download`}>{t.nav.download}</a></li>
-              <li><a href={`${home}#contribute`}>{t.nav.contribute}</a></li>
-            </ul>
-          </div>
-          <div className="footer__col">
             <h4 className="k-eyebrow">{t.footer.legal}</h4>
             <ul>
               <li><a href={localePath(locale, "/support/")}>{t.footer.support}</a></li>
