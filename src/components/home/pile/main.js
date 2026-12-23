@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { L, reducedMotion } from './locale.js';
 import { stacked, createStory, clamp, mix, smooth, damp, keyed, rng } from './story.js';
 import { createPhone } from './phone.js';
+import { createMotion } from './motion.js';
 import { createItems, VARIANTS } from './items.js';
 
 let stage, sections, story, renderer;
@@ -47,12 +48,13 @@ function start() {
   /* física */
   const world = new RAPIER.World({ x: 0, y: -16, z: 0 });
   let walls = [], vw, vh, mobile, viewH = 12.6, heroD = 23.5, pileW = 14;
-  const addWall = (hx, hy, hz, x, y, z) => walls.push(world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setFriction(0.8)));
+  const addWall = (hx, hy, hz, x, y, z) => walls.push(world.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setTranslation(x, y, z).setFriction(lid ? 0.25 : 0.8)));
+  let lid = false; // teto, para nada sair pela parte de cima quando o celular vira
   const layout = () => {
     vw = stage.clientWidth; vh = stage.clientHeight; mobile = stacked(); renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.updateProjectionMatrix();
     heroD = mobile ? 30 : 23.5; viewH = 2 * heroD * Math.tan(Math.PI / 12);
     pileW = Math.max(4.6, viewH * (vw / vh) * 0.94); walls.forEach((w) => world.removeCollider(w, true)); walls = [];
-    const h = pileW / 2; addWall(30, 1, 30, 0, -1, 0); addWall(1, 30, 8, -h - 1, 29, 0); addWall(1, 30, 8, h + 1, 29, 0); addWall(30, 30, 1, 0, 29, -2.9); addWall(30, 30, 1, 0, 29, 3.1);
+    const h = pileW / 2; addWall(30, 1, 30, 0, -1, 0); addWall(1, 30, 8, -h - 1, 29, 0); addWall(1, 30, 8, h + 1, 29, 0); addWall(30, 30, 1, 0, 29, -2.9); addWall(30, 30, 1, 0, 29, 3.1); if (lid) addWall(30, 1, 30, 0, viewH + 1, 0);
   };
   layout();
   items.forEach((o, k) => {
@@ -63,10 +65,24 @@ function start() {
   });
   let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { layout(); items.forEach((o) => { const p = o.body.translation(); o.body.setTranslation({ x: clamp(p.x, -pileW / 2 + 1, pileW / 2 - 1), y: p.y + 0.02, z: p.z }, true); }); }, 120); });
   if (reducedMotion) for (let i = 0; i < 700; i++) world.step();
-  const readBodies = () => items.forEach((o) => { const p = o.body.translation(), q = o.body.rotation(); if (p.y < -6) { o.body.setTranslation({ x: 0, y: 9, z: 0 }, true); o.body.setLinvel({ x: 0, y: 0, z: 0 }, true); } o.p.set(p.x, p.y, p.z); o.q.set(q.x, q.y, q.z, q.w); });
+  const readBodies = () => items.forEach((o) => { const p = o.body.translation(), q = o.body.rotation(); if (p.y < -6 || Math.abs(p.x) > 40 || (lid && p.y > viewH + 3)) { o.body.setTranslation({ x: 0, y: 9, z: 0 }, true); o.body.setLinvel({ x: 0, y: 0, z: 0 }, true); } o.p.set(p.x, p.y, p.z); o.q.set(q.x, q.y, q.z, q.w); });
   readBodies();
   const shake = () => { items.forEach((o) => { o.body.applyImpulse({ x: (Math.random() - 0.5) * 9, y: 3 + Math.random() * 6.5, z: (Math.random() - 0.5) * 3 }, true); o.body.applyTorqueImpulse({ x: Math.random() - 0.5, y: Math.random() - 0.5, z: Math.random() - 0.5 }, true); }); };
-  document.getElementById('shake').addEventListener('click', shake);
+  /* o movimento do celular vira a gravidade da pilha */
+  const shakeBtn = document.getElementById('shake'), motion = createMotion(() => { shakeBtn.textContent = shakeBtn.dataset.motion; }), felt = { x: 0, y: -16 }; let joltAt = 0;
+  const feel = () => {
+    if (!motion.on) return;
+    if (!lid && items.every((o) => o.p.y < viewH - 1)) { lid = true; layout(); items.forEach((o) => o.body.collider(0).setFriction(0.3)); } // solta a pilha para escorregar
+    if (!lid) return; world.gravity = { x: motion.x, y: motion.y, z: 0 };
+    const j = motion.jolt, now = performance.now();
+    if (j && now - joltAt > 150) { // balançar joga os objetos no sentido do tranco, cada um do seu jeito
+      joltAt = now; motion.jolt = null; const k = Math.min(1.5, j.force / 16);
+      items.forEach((o) => { const m = o.body.mass(); o.body.applyImpulse({ x: (j.x * 7 + (Math.random() - 0.5) * 7) * k * m, y: (j.y * 5 + Math.random() * 7) * k * m, z: (Math.random() - 0.5) * 3 * k * m }, true); o.body.applyTorqueImpulse({ x: (Math.random() - 0.5) * k * m, y: (Math.random() - 0.5) * k * m, z: (Math.random() - 0.5) * k * m }, true); });
+    }
+    if (Math.hypot(motion.x - felt.x, motion.y - felt.y) > 0.7) { felt.x = motion.x; felt.y = motion.y; items.forEach((o) => o.body.wakeUp()); }
+  };
+  shakeBtn.addEventListener('click', () => { shake(); motion.enable(true); });
+  motion.enable(); // Android começa sozinho; o iPhone pergunta só no toque do botão
 
   /* arrumações: cada cena devolve posição, giro e escala de um objeto */
   const eul = new THREE.Euler(), tmpQ = new THREE.Quaternion(), out = { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1 };
@@ -148,11 +164,11 @@ function start() {
     const goal = reducedMotion ? s.index : s.t; t = reducedMotion ? goal : damp(t, goal, 6, dt); if (Math.abs(t - goal) < 0.0004) t = goal;
     const idx = Math.round(t), near = Math.abs(t - idx) < 0.3 ? idx : -1; if (near !== active) { active = near; story.paint(active); hover = null; if (active >= 0) document.documentElement.dataset.context = sections[active].dataset.ctx; }
     for (const k of [1, 2]) local[k] = damp(local[k], s.t > k ? 1 : s.t < k ? 0 : s.local, 6, dt);
-    px = damp(px, reducedMotion ? 0 : ptr.x, 4, dt); py = damp(py, reducedMotion ? 0 : ptr.y, 4, dt);
+    px = damp(px, reducedMotion ? 0 : motion.on ? motion.tilt : ptr.x, 4, dt); py = damp(py, reducedMotion ? 0 : ptr.y, 4, dt);
 
     if (t < 0.05) {
       if (grab) { const p = grab.o.body.translation(), k = 14; grab.o.body.setLinvel({ x: (grab.goal.x - p.x) * k, y: (grab.goal.y - p.y) * k, z: (grab.goal.z - p.z) * k }, true); const w = grab.o.body.angvel(); grab.o.body.setAngvel({ x: w.x * 0.9, y: w.y * 0.9, z: w.z * 0.9 }, true); }
-      acc = Math.min(acc + dt, 0.05); while (acc >= 1 / 60) { world.step(); acc -= 1 / 60; } readBodies();
+      acc = Math.min(acc + dt, 0.05); feel(); while (acc >= 1 / 60) { world.step(); acc -= 1 / 60; } readBodies();
     } else grab = null;
 
     if (n % 3 === 0 && ptr.inside && active > 0 && !down) { ray.setFromCamera(ndc, camera); const h = pick(); hover = h && (active >= 4 || h.o.kind === ['', 'screen', 'books', 'games'][active]) ? h.o : null; stage.classList.toggle('over', !!hover && active === 3); }

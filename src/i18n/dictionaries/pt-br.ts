@@ -26,6 +26,8 @@ export const ptBr: Dictionary = {
       title: "Tudo o que você viu, leu e jogou",
       text: "O Klaq é um diário de filmes, séries, livros e jogos. Ele põe a pilha em ordem.",
       shake: "Sacudir a pilha",
+      // Shown once the phone's motion sensor is moving the pile.
+      motion: "Balance o celular",
     },
     scenes: [
       {

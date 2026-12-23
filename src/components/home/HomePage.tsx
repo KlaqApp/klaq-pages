@@ -63,7 +63,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="hero-row">
             <p>{t.hero.text}</p>
             <Stores locale={locale} />
-            <button className="act" type="button" id="shake">{t.hero.shake}</button>
+            <button className="act" type="button" id="shake" data-motion={t.hero.motion}>{t.hero.shake}</button>
           </div>
         </div></div></section>
         {t.scenes.map((s) => (

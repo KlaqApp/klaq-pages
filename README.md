@@ -26,6 +26,8 @@ arrumam conforme a página rola, até a cena do celular.
 - **Lojas:** no iPhone aparece o botão da App Store; no Android, o do beta; no computador, os dois.
   O outro link fica menor, embaixo. `/#beta` abre o painel direto. Ao preencher `playStoreUrl` em
   `src/config/site.ts`, o botão do Android passa a abrir o Google Play.
+- **Movimento:** no celular, a gravidade da pilha segue o acelerômetro (`pile/motion.js`). No Android
+  começa sozinho; no iPhone, o Safari pede permissão no toque em "Sacudir a pilha".
 - **Arte:** tudo é desenhado em código. O único print é a retrospectiva, em `public/home/ano-*.webp`.
 
 ## Design system
