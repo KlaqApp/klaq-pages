@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import { htmlLang, localePath, otherLocale, type Locale } from "@/i18n/config";
 import { AppleIcon, PlayStoreIcon } from "../icons";
+import { BetaRequest } from "./BetaRequest";
 import { HomeClient, HomeLanguage } from "./HomeClient";
 
 /**
@@ -39,7 +40,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const t = d.home;
   const target = otherLocale(locale);
-  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(d.beta.emailSubject)}&body=${encodeURIComponent(d.beta.emailBody)}`;
 
   return (
     <>
@@ -101,10 +101,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         {site.betaFormUrl ? (
           <a className="store" href={site.betaFormUrl} target="_blank" rel="noopener noreferrer">{d.beta.formCta}</a>
         ) : (
-          <>
-            <a className="store" href={mailto}>{d.beta.emailCta}</a>
-            <p className="beta-alt">{d.beta.alternative} <a href={mailto}>{site.email}</a></p>
-          </>
+          <BetaRequest email={site.email} t={d.beta} />
         )}
       </dialog>
       <HomeClient />

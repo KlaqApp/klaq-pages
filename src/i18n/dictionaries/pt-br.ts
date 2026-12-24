@@ -64,7 +64,9 @@ export const ptBr: Dictionary = {
   },
   beta: {
     title: "Beta para Android",
-    text: "O Klaq ainda não está no Google Play. Peça acesso por e-mail e diga qual conta do Google você usa na loja. O convite chega por e-mail.",
+    text: "O Klaq ainda não está no Google Play. Diga qual conta do Google você usa na loja e envie o pedido por e-mail. O convite chega por e-mail.",
+    accountLabel: "E-mail da sua conta do Google Play",
+    accountPlaceholder: "voce@gmail.com",
     emailCta: "Pedir acesso por e-mail",
     formCta: "Pedir acesso",
     alternative: "Se nada abrir, escreva para",
