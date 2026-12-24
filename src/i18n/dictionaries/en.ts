@@ -62,7 +62,9 @@ export const en = {
   },
   beta: {
     title: "Android beta",
-    text: "Klaq isn’t on Google Play yet. Ask for access by email and tell us which Google account you use in the store. The invite arrives by email.",
+    text: "Klaq isn’t on Google Play yet. Tell us which Google account you use in the store and send the request by email. The invite arrives by email.",
+    accountLabel: "Your Google Play account email",
+    accountPlaceholder: "you@gmail.com",
     emailCta: "Ask for access by email",
     formCta: "Ask for access",
     alternative: "If nothing opens, write to",

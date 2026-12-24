@@ -150,7 +150,10 @@ h1 { font-size: clamp(44px, 13.4vw, 70px); }
 .android .nav-android { display: inline-flex; }
 .android .store--android { background: var(--btn-bg); color: var(--btn-fg); }
 
-.beta > .store { width: 100%; background: var(--accent); color: var(--on-accent); }
+.beta .store { width: 100%; border: 0; background: var(--accent); color: var(--on-accent); }
+.beta-form label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+.beta-form input { width: 100%; min-height: 52px; margin-bottom: 14px; padding: 0 18px; border: 1px solid rgb(235 235 245 / 0.45); border-radius: 16px; background: #2c2c31; color: var(--label); font: inherit; font-size: 16px; }
+.beta-form input::placeholder { color: var(--label-2); opacity: 1; }
 .beta .beta-alt { margin-top: 18px; font-size: 15px; line-height: 1.45; color: var(--label-2); }
 .beta .beta-alt a { color: var(--label); text-underline-offset: 4px; overflow-wrap: anywhere; }
 .skip { position: absolute; z-index: 40; top: 12px; left: 12px; padding: 14px 20px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; translate: 0 -200%; }
